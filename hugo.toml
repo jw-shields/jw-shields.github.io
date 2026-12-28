@@ -12,13 +12,6 @@ enableRobotsTXT = true
   # To pick one by hand, fill in both lines below.
   videoTitle = ""
   videoURL = ""
-  videoFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGn9hXvVB-bTZU9Jop51E6w"
-  shortsFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHGn9hXvVB-bTZU9Jop51E6w"
-  # Used when YouTube does not answer with the Shorts list:
-  channelFeed = "https://www.youtube.com/feeds/videos.xml?channel_id=UCGn9hXvVB-bTZU9Jop51E6w"
-  uploadsFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUGn9hXvVB-bTZU9Jop51E6w"
-  liveFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULVGn9hXvVB-bTZU9Jop51E6w"
-  shortsCount = 10
   thumbs = "https://i.ytimg.com/vi"
 
 [permalinks.page]

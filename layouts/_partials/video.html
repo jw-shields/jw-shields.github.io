@@ -3,7 +3,7 @@
   {{- with findRESubmatch `(?:v=|youtu\.be/|/live/|/shorts/)([\w-]{11})` $url 1 -}}{{- $id = index . 0 1 -}}{{- end -}}
 {{- else -}}
   {{- $title = "See the newest videos on the channel" -}}{{- $url = "https://www.youtube.com/@JW_Shields/videos" -}}
-  {{- with partial "feed.html" site.Params.videoFeed -}}{{- with index . 0 -}}
+  {{- with hugo.Data.videos.video -}}{{- with index . 0 -}}
     {{- $title = .title -}}{{- $id = .id -}}{{- $url = printf "https://www.youtube.com/watch?v=%s" .id -}}
   {{- end -}}{{- end -}}
 {{- end -}}

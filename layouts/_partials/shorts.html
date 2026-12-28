@@ -1,7 +1,7 @@
 <section>
 <div class="shead"><h2>Shorts</h2><a class="go" href="https://www.youtube.com/@JW_Shields/shorts">All Shorts on YouTube →</a></div>
-{{ with partial "shortslist.html" . }}<div class="shorts" tabindex="0" role="region" aria-label="Shorts">
-{{ range first (int site.Params.shortsCount) . }}<a class="short" href="https://www.youtube.com/shorts/{{ .id }}">
+{{ with hugo.Data.videos.shorts }}<div class="shorts" tabindex="0" role="region" aria-label="Shorts">
+{{ range . }}<a class="short" href="https://www.youtube.com/shorts/{{ .id }}">
 <span class="sthumb">{{ with partial "thumb.html" (dict "id" .id "size" "360x640" "names" (slice "oardefault" "maxresdefault" "hqdefault")) }}<img src="{{ . }}" alt="" width="360" height="640" loading="lazy">{{ end }}
 <span class="play"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span></span>
 {{ .title }}</a>
