@@ -1,0 +1,3 @@
+# Backup list. Used only when YouTube gives the site nothing.
+# One link per line, newest first. A title after | is optional:
+# https://www.youtube.com/shorts/XXXXXXXXXXX | Title of the Short
