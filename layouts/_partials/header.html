@@ -1,0 +1,19 @@
+<header class="top">
+<a class="name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+<nav id="nav" aria-label="Main">
+<a href="{{ "about-me/" | relURL }}">About Me</a>
+<a href="https://www.youtube.com/@JW_Shields">YouTube</a>
+<a href="https://twitch.tv/jw_shields">Twitch</a>
+<a href="https://x.com/jw_shields">Twitter</a>
+</nav>
+<div class="btns">
+<button type="button" id="dark" aria-label="Switch to dark mode">
+<svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+<svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+</button>
+<button type="button" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+</div>
+</header>
+{{ if ne .RelPermalink ("about-me/" | relURL) }}<div class="sched"><a href="https://twitch.tv/jw_shields">Twitch</a> · {{ site.Params.schedule }}</div>{{ end }}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+{{- $d := site.Params.description }}{{ if and .IsPage .Summary }}{{ $d = .Summary | plainify | htmlUnescape | truncate 180 }}{{ end }}
+<meta name="description" content="{{ $d }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $d }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@jw_shields">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "images/icon.svg" | relURL }}" type="image/svg+xml">
+{{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
+<script>try{var t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js")</script>
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+{{ partial "header.html" . }}
+<main id="main">{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+</div>
+<script>
+(function(){
+var r=document.documentElement,d=document.getElementById("dark"),m=document.getElementById("menu"),n=document.getElementById("nav");
+function lab(){d.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}
+lab();
+d.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}lab()};
+m.onclick=function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o);m.setAttribute("aria-label",o?"Close menu":"Open menu")};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ range first 1 $posts }}
+<article class="lead">
+<h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+<p class="date">{{ .Date.Format "January 2, 2006" }}</p>
+<p>{{ .Summary | plainify | htmlUnescape | truncate 420 }}</p>
+<a class="go" href="{{ .RelPermalink }}">Keep reading →</a>
+</article>
+{{ end }}
+{{ partial "video.html" . }}
+<div class="grid">
+{{ range first 6 (after 1 $posts) }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{ if gt (len $posts) 7 }}<a class="older" href="{{ "posts/" | relURL }}">← older</a>{{ end }}
+{{ end }}

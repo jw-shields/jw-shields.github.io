@@ -1,0 +1,28 @@
+baseURL = "https://jw-shields.github.io/"
+locale = "en-US"
+title = "J.W. Shields"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+  description = "Average quality entertainment, now in writing."
+  # The line under the site name. Change it here when the schedule changes.
+  schedule = "Mon: Stellar Blade · Wed & Sat: NFS Hot Pursuit 2 · 9 PM (GMT-6)"
+  # The front page looks up the newest video by itself.
+  # To pick one by hand, fill in both lines below.
+  videoTitle = ""
+  videoURL = ""
+  videoFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGn9hXvVB-bTZU9Jop51E6w"
+
+[permalinks.page]
+  posts = "/:year/:month/:slugorcontentbasename/"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[privacy.youtube]
+  privacyEnhanced = true
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]

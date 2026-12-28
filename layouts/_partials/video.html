@@ -1,0 +1,25 @@
+{{- /* Newest long video. Any failure falls back to a plain channel link. */ -}}
+{{- $title := site.Params.videoTitle -}}{{- $url := site.Params.videoURL -}}
+{{- if not (and $title $url) -}}
+  {{- $title = "See the newest videos on the channel" -}}{{- $url = "https://www.youtube.com/@JW_Shields/videos" -}}
+  {{- with try (resources.GetRemote site.Params.videoFeed) -}}
+    {{- with .Err -}}{{- warnf "Video feed not read: %s" . -}}
+    {{- else with .Value -}}
+      {{- with try (transform.Unmarshal .) -}}
+        {{- with .Err -}}{{- warnf "Video feed not understood: %s" . -}}
+        {{- else with .Value -}}
+          {{- $e := .entry -}}{{- if reflect.IsSlice $e -}}{{- $e = index $e 0 -}}{{- end -}}
+          {{- if $e -}}{{- if and $e.title $e.videoId -}}
+            {{- $title = $e.title -}}{{- $url = printf "https://www.youtube.com/watch?v=%s" $e.videoId -}}
+          {{- end -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<section class="video">
+<span class="tag">Latest video</span>
+<a class="vt" href="{{ $url }}">{{ $title }}</a>
+<a class="go" href="{{ $url }}">Watch →</a>
+<a class="go" href="https://www.youtube.com/@JW_Shields/shorts">Shorts →</a>
+</section>

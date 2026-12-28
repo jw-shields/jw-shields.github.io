@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ if eq .Section "posts" }}
+<article class="post">
+<h1>{{ .Title }}</h1>
+{{ if not .Date.IsZero }}<p class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>{{ end }}
+<div class="body">{{ .Content }}</div>
+</article>
+<nav class="more" aria-label="More posts">
+{{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>← Older</small>{{ .Title }}</a>{{ end }}
+{{ with .NextInSection }}<a class="r" href="{{ .RelPermalink }}"><small>Newer →</small>{{ .Title }}</a>{{ else }}<a class="r" href="{{ "/" | relURL }}"><small>Newest post</small>Back to the front page →</a>{{ end }}
+</nav>
+{{ else }}
+<article class="about"><h1>{{ .Title }}</h1><div class="body">{{ .Content }}</div></article>
+{{ end }}
+{{ end }}
