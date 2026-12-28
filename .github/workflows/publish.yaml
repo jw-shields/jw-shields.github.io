@@ -1,5 +1,3 @@
-Publish
- · YAML
 name: Publish site
 on:
   push:
