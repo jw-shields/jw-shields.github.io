@@ -1,25 +1,17 @@
-{{- /* Newest long video. Any failure falls back to a plain channel link. */ -}}
-{{- $title := site.Params.videoTitle -}}{{- $url := site.Params.videoURL -}}
-{{- if not (and $title $url) -}}
+{{- $title := site.Params.videoTitle -}}{{- $url := site.Params.videoURL -}}{{- $id := "" -}}
+{{- if and $title $url -}}
+  {{- with findRESubmatch `(?:v=|youtu\.be/|/live/|/shorts/)([\w-]{11})` $url 1 -}}{{- $id = index . 0 1 -}}{{- end -}}
+{{- else -}}
   {{- $title = "See the newest videos on the channel" -}}{{- $url = "https://www.youtube.com/@JW_Shields/videos" -}}
-  {{- with try (resources.GetRemote site.Params.videoFeed) -}}
-    {{- with .Err -}}{{- warnf "Video feed not read: %s" . -}}
-    {{- else with .Value -}}
-      {{- with try (transform.Unmarshal .) -}}
-        {{- with .Err -}}{{- warnf "Video feed not understood: %s" . -}}
-        {{- else with .Value -}}
-          {{- $e := .entry -}}{{- if reflect.IsSlice $e -}}{{- $e = index $e 0 -}}{{- end -}}
-          {{- if $e -}}{{- if and $e.title $e.videoId -}}
-            {{- $title = $e.title -}}{{- $url = printf "https://www.youtube.com/watch?v=%s" $e.videoId -}}
-          {{- end -}}{{- end -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
+  {{- with partial "feed.html" site.Params.videoFeed -}}{{- with index . 0 -}}
+    {{- $title = .title -}}{{- $id = .id -}}{{- $url = printf "https://www.youtube.com/watch?v=%s" .id -}}
+  {{- end -}}{{- end -}}
 {{- end -}}
 <section class="video">
-<span class="tag">Latest video</span>
-<a class="vt" href="{{ $url }}">{{ $title }}</a>
-<a class="go" href="{{ $url }}">Watch →</a>
-<a class="go" href="https://www.youtube.com/@JW_Shields/shorts">Shorts →</a>
+{{ with $id }}<a class="player" href="{{ $url }}" data-id="{{ . }}" aria-label="Play: {{ $title }}">
+{{ with partial "thumb.html" (dict "id" . "size" "1200x675" "names" (slice "maxresdefault" "hq720" "hqdefault")) }}<img src="{{ . }}" alt="" width="1200" height="675">{{ end }}
+<span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span></a>{{ end }}
+<div class="vinfo"><span class="tag">Latest video</span>
+<h2><a href="{{ $url }}">{{ $title }}</a></h2>
+<a class="go" href="{{ $url }}">Watch on YouTube →</a></div>
 </section>

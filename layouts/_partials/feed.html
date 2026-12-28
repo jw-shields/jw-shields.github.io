@@ -1,0 +1,15 @@
+{{- /* Reads a YouTube feed. Returns a list of videos, or an empty list if anything goes wrong. */ -}}
+{{- $out := slice -}}
+{{- with try (resources.GetRemote .) -}}
+  {{- with .Err -}}{{- warnf "Feed not read: %s" . -}}
+  {{- else with .Value -}}
+    {{- with try (transform.Unmarshal .) -}}
+      {{- with .Err -}}{{- warnf "Feed not understood: %s" . -}}
+      {{- else with .Value -}}
+        {{- $e := .entry -}}{{- if and $e (not (reflect.IsSlice $e)) -}}{{- $e = slice $e -}}{{- end -}}
+        {{- range $e -}}{{- if and .title .videoId -}}{{- $out = $out | append (dict "id" .videoId "title" .title) -}}{{- end -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

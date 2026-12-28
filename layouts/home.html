@@ -8,7 +8,7 @@
 <a class="go" href="{{ .RelPermalink }}">Keep reading →</a>
 </article>
 {{ end }}
-{{ partial "video.html" . }}
+<div class="watch">{{ partial "video.html" . }}{{ partial "shorts.html" . }}</div>
 <div class="grid">
 {{ range first 6 (after 1 $posts) }}{{ partial "card.html" . }}{{ end }}
 </div>

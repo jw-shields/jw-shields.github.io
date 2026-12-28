@@ -33,6 +33,8 @@ function lab(){d.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to l
 lab();
 d.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}lab()};
 m.onclick=function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o);m.setAttribute("aria-label",o?"Close menu":"Open menu")};
+var v=document.querySelector("a.player[data-id]");
+if(v)v.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement("iframe");f.className="player";f.src="https://www.youtube-nocookie.com/embed/"+v.dataset.id+"?autoplay=1";f.title=v.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";v.replaceWith(f);f.focus()};
 })();
 </script>
 </body>

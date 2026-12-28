@@ -13,6 +13,9 @@ enableRobotsTXT = true
   videoTitle = ""
   videoURL = ""
   videoFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGn9hXvVB-bTZU9Jop51E6w"
+  shortsFeed = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHGn9hXvVB-bTZU9Jop51E6w"
+  shortsCount = 10
+  thumbs = "https://i.ytimg.com/vi"
 
 [permalinks.page]
   posts = "/:year/:month/:slugorcontentbasename/"

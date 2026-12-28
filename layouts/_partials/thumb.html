@@ -1,0 +1,10 @@
+{{- /* Saves a video's picture into the site. Tries the sharpest version first. */ -}}
+{{- $img := "" -}}{{- $id := .id -}}{{- $size := .size -}}
+{{- range .names -}}{{- if not $img -}}
+  {{- with try (resources.GetRemote (printf "%s/%s/%s.jpg" site.Params.thumbs $id .)) -}}
+    {{- if not .Err -}}{{- with .Value -}}
+      {{- with try (.Fill (printf "%s Center q82 jpg" $size)) -}}{{- if not .Err -}}{{- $img = .Value.RelPermalink -}}{{- end -}}{{- end -}}
+    {{- end -}}{{- end -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+{{- return $img -}}
