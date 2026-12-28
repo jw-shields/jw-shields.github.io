@@ -7,9 +7,10 @@
       {{- with .Err -}}{{- warnf "Feed not understood: %s" . -}}
       {{- else with .Value -}}
         {{- $e := .entry -}}{{- if and $e (not (reflect.IsSlice $e)) -}}{{- $e = slice $e -}}{{- end -}}
-        {{- range $e -}}{{- if and .title .videoId -}}{{- $out = $out | append (dict "id" .videoId "title" .title) -}}{{- end -}}{{- end -}}
+        {{- range $e -}}{{- if and .title .videoId -}}{{- $out = $out | append (dict "id" .videoId "title" .title "link" (string (or (index (cond (reflect.IsMap .link) .link dict) "-href") ""))) -}}{{- end -}}{{- end -}}
       {{- end -}}
     {{- end -}}
+  {{- else -}}{{- warnf "Feed not found on YouTube" -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

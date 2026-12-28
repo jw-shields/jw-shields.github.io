@@ -1,0 +1,26 @@
+{{- /* Finds the newest Shorts. Each step runs only if the ones before found nothing. */ -}}
+{{- $p := site.Params -}}{{- $out := slice -}}{{- $how := "" -}}
+{{- /* 1. YouTube's own Shorts list, asked twice */ -}}
+{{- range slice $p.shortsFeed (printf "%s&try=2" $p.shortsFeed) -}}
+  {{- if not $out -}}{{- $out = partial "feed.html" . -}}{{- with $out -}}{{- $how = "Shorts list" -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- /* 2. Everything on the channel, keeping what YouTube links as a Short */ -}}
+{{- $all := slice -}}
+{{- range slice $p.channelFeed $p.uploadsFeed (printf "%s&try=2" $p.channelFeed) -}}
+  {{- if not $out -}}
+    {{- $f := partial "feed.html" . -}}{{- if $f -}}{{- $all = $f -}}{{- end -}}
+    {{- range $f -}}{{- if in .link "/shorts/" -}}{{- $out = $out | append . -}}{{- end -}}{{- end -}}
+    {{- with $out -}}{{- $how = "channel list" -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* 3. Everything on the channel, minus long videos and streams */ -}}
+{{- if and (not $out) $all -}}
+  {{- with partial "feed.html" $p.videoFeed -}}
+    {{- $skip := slice -}}{{- range . -}}{{- $skip = $skip | append .id -}}{{- end -}}
+    {{- range partial "feed.html" $p.liveFeed -}}{{- $skip = $skip | append .id -}}{{- end -}}
+    {{- range $all -}}{{- if not (in $skip .id) -}}{{- $out = $out | append . -}}{{- end -}}{{- end -}}
+    {{- with $out -}}{{- $how = "channel list minus videos" -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- warnf "Shorts found: %d, videos seen on channel: %d, source: %s" (len $out) (len $all) (or $how "none") -}}
+{{- return $out -}}
