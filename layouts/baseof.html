@@ -12,7 +12,8 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 {{ $pic := .Params.image }}{{ if and .IsPage (not $pic) }}{{ $pic = partial "firstpic.html" . }}{{ end }}
-{{ with $pic }}<meta property="og:image" content="{{ . | absURL }}">
+{{ with $pic }}{{ $u := . | absURL | replaceRE "^http:" "https:" }}<meta property="og:image" content="{{ $u }}">
+<meta name="twitter:image" content="{{ $u }}">
 <meta name="twitter:card" content="summary_large_image">{{ else }}<meta name="twitter:card" content="summary">{{ end }}
 <meta name="twitter:site" content="@jw_shields">
 <link rel="canonical" href="{{ .Permalink }}">
