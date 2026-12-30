@@ -13,6 +13,8 @@ enableRobotsTXT = true
   videoTitle = ""
   videoURL = ""
   thumbs = "https://i.ytimg.com/vi"
+  # Visitor counter: paste the token from Cloudflare Web Analytics between the quotes.
+  cloudflareToken = ""
 
 [permalinks.page]
   posts = "/:year/:month/:slugorcontentbasename/"

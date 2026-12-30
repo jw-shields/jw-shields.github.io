@@ -8,10 +8,10 @@
   {{- end -}}{{- end -}}
 {{- end -}}
 <section class="video">
-{{ with $id }}<a class="player" href="{{ $url }}" data-id="{{ . }}" aria-label="Play: {{ $title }}">
+{{ with $id }}<a class="player" href="{{ $url }}" data-id="{{ . }}" data-title="{{ $title }}" aria-label="Play: {{ $title }}">
 {{ with partial "thumb.html" (dict "id" . "size" "1200x675" "names" (slice "maxresdefault" "hq720" "hqdefault")) }}<img src="{{ . }}" alt="" width="1200" height="675">{{ end }}
 <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span></a>{{ end }}
 <div class="vinfo"><span class="tag">Latest video</span>
-<h2><a href="{{ $url }}">{{ $title }}</a></h2>
+<h2><a href="{{ $url }}"{{ with $id }} data-id="{{ . }}" data-title="{{ $title }}"{{ end }}>{{ $title }}</a></h2>
 <a class="go" href="{{ $url }}">Watch on YouTube →</a></div>
 </section>

@@ -27,6 +27,11 @@
 <main id="main">{{ block "main" . }}{{ end }}</main>
 {{ partial "footer.html" . }}
 </div>
+<dialog id="watch" aria-label="Video player">
+<div class="wbar"><a class="go" href="https://www.youtube.com/@JW_Shields">Watch on YouTube →</a>
+<button type="button" aria-label="Close video"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="frame"></div>
+</dialog>
 <script>
 (function(){
 var r=document.documentElement,d=document.getElementById("dark"),m=document.getElementById("menu"),n=document.getElementById("nav");
@@ -34,9 +39,20 @@ function lab(){d.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to l
 lab();
 d.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}lab()};
 m.onclick=function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o);m.setAttribute("aria-label",o?"Close menu":"Open menu")};
-var v=document.querySelector("a.player[data-id]");
-if(v)v.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement("iframe");f.className="player";f.src="https://www.youtube-nocookie.com/embed/"+v.dataset.id+"?autoplay=1";f.title=v.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";v.replaceWith(f);f.focus()};
+var w=document.getElementById("watch"),box=w.querySelector(".frame"),out=w.querySelector("a");
+document.addEventListener("click",function(e){
+var a=e.target.closest("a[data-id]");
+if(!a||!w.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+e.preventDefault();
+var f=document.createElement("iframe");
+f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.id+"?rel=0&playsinline=1";
+f.title=a.dataset.title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+box.replaceChildren(f);w.classList.toggle("tall",a.classList.contains("short"));out.href=a.href;w.showModal();
+});
+w.addEventListener("click",function(e){if(e.target===w||e.target.closest("button"))w.close()});
+w.addEventListener("close",function(){box.replaceChildren()});
 })();
 </script>
+{{ with site.Params.cloudflareToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>{{ end }}
 </body>
 </html>
