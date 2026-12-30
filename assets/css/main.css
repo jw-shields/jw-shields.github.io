@@ -56,8 +56,9 @@ html:has(#watch[open]){overflow:hidden}
 .more a{flex:1 1 260px;font:400 19px/1.35 var(--mono)}.more small{display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}.more .r{text-align:right}
 .about{max-width:920px;padding-top:36px}.about h1{margin:0;font-weight:400;font-size:34px}
 .portrait{float:right;width:300px;max-width:45%;margin:0 0 16px 28px}.portrait img{display:block;width:100%}.portrait figcaption{margin-top:10px;text-align:right;font-style:italic;font-size:16px;line-height:1.4}
+.portrait.left{float:left;margin:0 28px 16px 0}.portrait.left figcaption{text-align:left}
 footer{clear:both;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:16px;border-top:1px solid var(--fg);font:400 18px var(--mono)}
 footer div{display:flex;gap:8px}footer a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--fg)}
-@media(max-width:760px){.wrap{padding:22px 18px}.top{flex-wrap:wrap}.name{font-size:26px}#nav{order:3;width:100%;font-size:18px}.js #nav{display:none}.js #nav.open{display:flex}.lead h1,.post h1{font-size:31px}.body,.lead p:not(.date){font-size:18.5px}.portrait{float:none;width:100%;max-width:300px;margin:0 0 24px}}
+@media(max-width:760px){.wrap{padding:22px 18px}.top{flex-wrap:wrap}.name{font-size:26px}#nav{order:3;width:100%;font-size:18px}.js #nav{display:none}.js #nav.open{display:flex}.lead h1,.post h1{font-size:31px}.body,.lead p:not(.date){font-size:18.5px}.portrait,.portrait.left{float:none;width:100%;max-width:300px;margin:0 auto 24px}.portrait figcaption,.portrait.left figcaption{text-align:center}}
 @media(prefers-reduced-motion:reduce){.js #nav{transition:none}}
 .body p>img{display:block;margin:32px auto}

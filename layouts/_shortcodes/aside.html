@@ -1,0 +1,6 @@
+{{- /* A picture beside the text: {{< aside src="images/file.jpg" alt="What it shows" caption="Optional" side="left" >}} */ -}}
+{{- $src := strings.TrimPrefix "/" (.Get "src") -}}
+{{- $file := printf "static/%s" $src -}}
+{{- if not (fileExists $file) }}{{ errorf "Picture not found: %s (in %s)" $file .Position }}{{ end -}}
+{{- $c := imageConfig $file -}}
+<figure class="portrait{{ if eq (.Get "side") "left" }} left{{ end }}"><img src="{{ $src | relURL }}" alt="{{ .Get "alt" }}" width="{{ $c.Width }}" height="{{ $c.Height }}" loading="lazy">{{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
