@@ -13,8 +13,9 @@ enableRobotsTXT = true
   videoTitle = ""
   videoURL = ""
   thumbs = "https://i.ytimg.com/vi"
-  # Visitor counter: paste the token from Cloudflare Web Analytics between the quotes.
-  cloudflareToken = ""
+  # Visitor counter: paste the Website ID from Umami between the quotes. Empty turns it off.
+  umamiID = "404e3467-ae13-46f5-ba06-e4bbb6a3c10e"
+  umamiScript = "https://cloud.umami.is/script.js"
 
 [permalinks.page]
   posts = "/:year/:month/:slugorcontentbasename/"

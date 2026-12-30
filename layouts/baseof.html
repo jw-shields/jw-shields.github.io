@@ -19,6 +19,7 @@
 {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
 <script>try{var t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js")</script>
 {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with site.Params.umamiID }}<script defer src="{{ site.Params.umamiScript }}" data-website-id="{{ . }}" data-domains="jwshields.com,www.jwshields.com"></script>{{ end }}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -48,11 +49,11 @@ var f=document.createElement("iframe");
 f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.id+"?rel=0&playsinline=1";
 f.title=a.dataset.title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
 box.replaceChildren(f);w.classList.toggle("tall",a.classList.contains("short"));out.href=a.href;w.showModal();
+try{umami.track("Video opened",{title:a.dataset.title})}catch(e){}
 });
 w.addEventListener("click",function(e){if(e.target===w||e.target.closest("button"))w.close()});
 w.addEventListener("close",function(){box.replaceChildren()});
 })();
 </script>
-{{ with site.Params.cloudflareToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>{{ end }}
 </body>
 </html>
