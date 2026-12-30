@@ -4,6 +4,7 @@
 <article class="lead">
 <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
 <p class="date">{{ .Date.Format "January 2, 2006" }}</p>
+{{ $link := .RelPermalink }}{{ with partial "firstpic.html" . }}<a class="lpic" href="{{ $link }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt=""></a>{{ end }}
 <p>{{ .Summary | plainify | htmlUnescape | truncate 420 }}</p>
 <a class="go" href="{{ .RelPermalink }}">Keep reading →</a>
 </article>

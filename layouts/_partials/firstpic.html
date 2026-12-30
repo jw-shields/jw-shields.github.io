@@ -1,0 +1,4 @@
+{{- /* The first picture in an article, or the one set as "image" at the top of it. */ -}}
+{{- $src := "" -}}
+{{- with findRESubmatch `<img[^>]*\ssrc="?([^"\s>]+)` .Content 1 -}}{{- $src = index . 0 1 -}}{{- else -}}{{- with .Params.image -}}{{- $src = . | relURL -}}{{- end -}}{{- end -}}
+{{- return $src -}}
